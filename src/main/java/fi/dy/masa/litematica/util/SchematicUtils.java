@@ -356,6 +356,7 @@ public class SchematicUtils
     private static BlockPos getReplacementBoxEndPos(BlockPos startPos, Direction direction, int maxBlocks)
     {
         WorldSchematic world = SchematicWorldHandler.getSchematicWorld();
+        if (world == null) { return null; }
         LayerRange range = DataManager.getRenderLayerRange();
         BlockState stateStart = world.getBlockState(startPos);
         BlockPos.Mutable posMutable = new BlockPos.Mutable();

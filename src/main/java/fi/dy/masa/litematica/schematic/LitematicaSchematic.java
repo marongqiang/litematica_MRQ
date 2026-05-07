@@ -1157,8 +1157,11 @@ public class LitematicaSchematic
 
             if (version >= 1 && version <= SCHEMATIC_VERSION)
             {
-                this.metadata.readFromNBT(nbt.getCompound("Metadata"));
-                this.readSubRegionsFromNBT(nbt.getCompound("Regions"), version, minecraftDataVersion);
+                NbtCompound metadataTag = nbt.getCompound("Metadata");
+                if (nbt.contains("Metadata") == false) { metadataTag = new NbtCompound(); }
+                this.metadata.readFromNBT(metadataTag);
+                NbtCompound regionsTag = nbt.contains("Regions") ? nbt.getCompound("Regions") : new NbtCompound();
+                this.readSubRegionsFromNBT(regionsTag, version, minecraftDataVersion);
 
                 return true;
             }
@@ -1902,7 +1905,7 @@ public class LitematicaSchematic
                         continue;
                     }
                 }
-                catch (Exception ignore) {}
+                catch (Exception ignore) { Litematica.logger.warn("Failed to resolve block/item from tag '{}'", tagName, ignore); }
 
                 if (target != null)
                 {
@@ -1990,9 +1993,10 @@ public class LitematicaSchematic
                 return false;
             }
 
-            FileOutputStream os = new FileOutputStream(fileSchematic);
-            NbtIo.writeCompressed(this.writeToNBT(), os);
-            os.close();
+            try (FileOutputStream os = new FileOutputStream(fileSchematic))
+            {
+                NbtIo.writeCompressed(this.writeToNBT(), os);
+            }
 
             return true;
         }

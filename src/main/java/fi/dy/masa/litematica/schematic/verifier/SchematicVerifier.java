@@ -32,6 +32,7 @@ import fi.dy.masa.malilib.util.Color4f;
 import fi.dy.masa.malilib.util.IntBoundingBox;
 import fi.dy.masa.malilib.util.LayerRange;
 import fi.dy.masa.malilib.util.StringUtils;
+import fi.dy.masa.litematica.Litematica;
 import fi.dy.masa.litematica.config.Configs;
 import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.render.infohud.IInfoHudRenderer;
@@ -454,6 +455,7 @@ public class SchematicVerifier extends TaskBase implements IInfoHudRenderer
             case WRONG_STATE:
                 return this.wrongStatesPositions;
             default:
+                Litematica.logger.warn("Unexpected mismatch type: {}", mismatchType);
                 return null;
         }
     }

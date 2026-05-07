@@ -277,7 +277,7 @@ public class DataManager implements IDirectoryCache
                 {
                     configGuiTab = ConfigGuiTab.valueOf(root.get("config_gui_tab").getAsString());
                 }
-                catch (Exception e) {}
+                catch (Exception e) { Litematica.logger.warn("Failed to parse config_gui_tab", e); }
 
                 if (configGuiTab == null)
                 {
@@ -393,7 +393,7 @@ public class DataManager implements IDirectoryCache
             {
                 this.operationMode = ToolMode.valueOf(obj.get("operation_mode").getAsString());
             }
-            catch (Exception e) {}
+            catch (Exception e) { Litematica.logger.warn("Failed to parse operation_mode", e); }
 
             if (this.operationMode == null)
             {

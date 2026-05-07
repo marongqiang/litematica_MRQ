@@ -72,8 +72,8 @@ public class ChunkRendererSchematicVbo
     protected boolean hasOverlay = false;
     private boolean ignoreClientWorldFluids;
 
-    protected ChunkCacheSchematic schematicWorldView;
-    protected ChunkCacheSchematic clientWorldView;
+    protected volatile ChunkCacheSchematic schematicWorldView;
+    protected volatile ChunkCacheSchematic clientWorldView;
 
     protected ChunkRenderTaskSchematic compileTask;
     protected ChunkRenderDataSchematic chunkRenderData;

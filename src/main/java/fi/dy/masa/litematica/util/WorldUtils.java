@@ -247,7 +247,6 @@ public class WorldUtils
         }
 
         File file = new File(dir, fileName);
-        FileOutputStream os = null;
 
         try
         {
@@ -264,9 +263,10 @@ public class WorldUtils
             }
 
             NbtCompound tag = template.writeNbt(new NbtCompound());
-            os = new FileOutputStream(file);
-            NbtIo.writeCompressed(tag, os);
-            os.close();
+            try (FileOutputStream os = new FileOutputStream(file))
+            {
+                NbtIo.writeCompressed(tag, os);
+            }
 
             return true;
         }
@@ -359,6 +359,7 @@ public class WorldUtils
         if (pos != null)
         {
             World world = SchematicWorldHandler.getSchematicWorld();
+            if (world == null) { return false; }
             BlockState state = world.getBlockState(pos);
             ItemStack stack = MaterialCache.getInstance().getRequiredBuildItemForState(state, world, pos);
 
@@ -467,6 +468,7 @@ public class WorldUtils
             HitResult traceVanilla = RayTraceUtils.getRayTraceFromEntity(mc.world, mc.player, false, traceMaxRange);
             BlockPos pos = trace.getBlockPos();
             World world = SchematicWorldHandler.getSchematicWorld();
+            if (world == null) { return ActionResult.FAIL; }
             BlockState stateSchematic = world.getBlockState(pos);
             ItemStack stack = MaterialCache.getInstance().getRequiredBuildItemForState(stateSchematic);
 
@@ -864,6 +866,7 @@ public class WorldUtils
             BlockState stateClient = mc.world.getBlockState(pos);
 
             World worldSchematic = SchematicWorldHandler.getSchematicWorld();
+            if (worldSchematic == null) { return false; }
             LayerRange range = DataManager.getRenderLayerRange();
             boolean schematicHasAir = worldSchematic.isAir(pos);
 

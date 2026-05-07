@@ -6,8 +6,10 @@ sourceCompatibility = JavaVersion.VERSION_17
 targetCompatibility = JavaVersion.VERSION_17
 
 repositories {
+	mavenLocal()
 	maven { url 'https://masa.dy.fi/maven' }
 	maven { url 'https://maven.terraformersmc.com/releases/' }
+	maven { url 'https://api.modrinth.com/maven' }
 	// maven { url 'https://maven.quiltmc.org/repository/release/' }
 }
 
@@ -22,7 +24,15 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	//modCompile "net.fabricmc.fabric-api:fabric-api:" + project.fabric_version
 
-	modCompileOnly "com.terraformersmc:modmenu:${project.mod_menu_version}"
+	modCompileOnly "maven.modrinth:modmenu:${project.mod_menu_version}"
+
+	// Dev runtime: load sibling mods directly from their remapped jars
+	// modLocalRuntime files(
+	// 	"../malilib/build/libs/malilib-fabric-1.20.1-0.16.0.jar",
+	// 	"../minihud/build/libs/minihud-fabric-1.20.1-0.30.2.jar",
+	// 	"../itemscroller/build/libs/itemscroller-fabric-1.20.1-0.22.0.jar",
+	// 	"../tweakeroo/build/libs/tweakeroo-fabric-1.20.1-0.17.2-sakura.1.jar"
+	// )
 }
 
 group = project.group + "." + project.mod_id
@@ -45,6 +55,18 @@ processResources {
 
 	filesMatching("fabric.mod.json") {
 		expand "mod_version": project.mod_version
+	}
+}
+
+loom {
+	runs {
+		client {
+			// Offline dev launch (avoid Mojang/MS auth 401)
+			programArgs "--username", "Player"
+			programArgs "--uuid", "00000000-0000-0000-0000-000000000000"
+			programArgs "--accessToken", "0"
+			programArgs "--userType", "legacy"
+		}
 	}
 }
 

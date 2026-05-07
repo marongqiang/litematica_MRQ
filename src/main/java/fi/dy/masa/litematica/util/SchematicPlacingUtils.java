@@ -163,7 +163,7 @@ public class SchematicPlacingUtils
 
         //System.out.printf("sx: %d, sy: %d, sz: %d => ex: %d, ey: %d, ez: %d\n", startX, startY, startZ, endX, endY, endZ);
 
-        if (startX < 0 || startZ < 0 || endX >= container.getSize().getX() || endZ >= container.getSize().getZ())
+        if (startX < 0 || startZ < 0 || startY < 0 || endX >= container.getSize().getX() || endZ >= container.getSize().getZ() || endY >= container.getSize().getY())
         {
             System.out.printf("DEBUG ============= OUT OF BOUNDS - region: %s, sx: %d, sz: %d, ex: %d, ez: %d - size x: %d z: %d =============\n",
                               regionName, startX, startZ, endX, endZ, container.getSize().getX(), container.getSize().getZ());

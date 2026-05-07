@@ -115,7 +115,9 @@ public class ChunkCacheSchematic implements BlockRenderView, ChunkProvider
         int i = (pos.getX() >> 4) - this.chunkStartX;
         int j = (pos.getZ() >> 4) - this.chunkStartZ;
 
-        return this.chunkArray[i][j].getBlockEntity(pos, type);
+        WorldChunk chunk = this.chunkArray[i][j];
+        if (chunk == null) { return null; }
+        return chunk.getBlockEntity(pos, type);
     }
 
     @Override

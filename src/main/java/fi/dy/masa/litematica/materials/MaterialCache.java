@@ -1,6 +1,8 @@
 package fi.dy.masa.litematica.materials;
 
+import java.util.Collections;
 import java.util.IdentityHashMap;
+import java.util.Map;
 import javax.annotation.Nullable;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.block.BedBlock;
@@ -33,8 +35,8 @@ public class MaterialCache
 {
     private static final MaterialCache INSTANCE = new MaterialCache();
 
-    protected final IdentityHashMap<BlockState, ItemStack> buildItemsForStates = new IdentityHashMap<>();
-    protected final IdentityHashMap<BlockState, ItemStack> displayItemsForStates = new IdentityHashMap<>();
+    protected final Map<BlockState, ItemStack> buildItemsForStates = Collections.synchronizedMap(new IdentityHashMap<>());
+    protected final Map<BlockState, ItemStack> displayItemsForStates = Collections.synchronizedMap(new IdentityHashMap<>());
     protected final WorldSchematic tempWorld;
     protected final BlockPos checkPos;
 
